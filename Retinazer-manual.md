@@ -181,9 +181,9 @@ ComponentMapper provides the fastest access to components, and also supports add
 
 ##### When `reset()` is called
 - All entities are destroyed (remove notifications are carried out)
+- `destroy()` is called on each system
 - All entities are removed (no notifications here; don't add new entities)
 - All event handlers are removed
-- `destroy()` is called on each system
 - `uninjectDependencies(Object)` is called with each system
 - `injectDependencies(Object)` is called with each system
 - `initialize()` is called on each system
