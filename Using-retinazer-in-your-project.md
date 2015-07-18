@@ -1,4 +1,6 @@
-First of all, you'll want to get the latest retinazer artifacts into your project. Here is a guide to do that in either Maven or Gradle.
+First of all, you'll need to get retinazer on your classpath.
+Snapshot artifacts are available from [JitPack.io](https://jitpack.io).
+No release is available yet.
 
 ## Maven
 
