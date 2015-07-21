@@ -98,27 +98,63 @@ Dependency injection is used to provide dependencies to entity systems. Some bui
 Engine instances, ComponentMapper instances and EntitySystem instances. Other types can be registered using the `withDependency` method of EngineConfig. Dependency injection is performed automatically for entity systems; the `injectDependencies` and `uninjectDependencies` methods of Engine can be used with other objects. The `@Inject` annotation is used for marking fields for dependency injection. If a dependency is not found, an `IllegalArgumentException` is thrown.
 
 #### Events
-Events are used for communicating between systems when something happens to an entity. Entity systems can listen to events based on what type of event it is and/or families matching the entity. It's also possible to register additional listeners using methods provided by Engine.
-
-Event listeners can be automatically registered in entity systems using the `@EventHandler` annotation.
+Events are used for communicating between systems when something happens. Retinazer provides built-in event management tailored for filtering events based on entities and their components. The EventListener interface needs to be implemented by event listeners. All systems implement EventListener, and are automatically registered as listeners during initialization. Then the `@EventHandler` annotation can be used for registering methods as listeners. Methods handling event must take the event they are handling as the only argument.
 ```java
-@EventHandler(PositionComponent.class, VelocityComponent.class)
-void handleMovementEvent(MovementEvent event, Entity entity) {
-    ...
+@EventHandler
+private void handleCollisionEvent(CollisionEvent event) {
+    // ...
 }
 ```
-The `@EventHandler` annotation can additionally specify the handlers priority and excluded components.
 
-In addition to auto-registration, event listeners implementing the `EventListener` interface can be registered:
+Engine provides three methods for dealing with events:
+- `dispatchEvent(Event)`, for dispatching an event
+- `addEventListener(EventListener)`, for adding an event listener
+- `removeEventListener(EventListener)`, for removing an event listener
+
+To dispatch an event to all registered listeners, use the `dispatchEvent(Event)` method of Engine.
 ```java
-final class FooListener implements EventListener<FooEvent> {
-    public void handleEvent(FooEvent event, Entity entity) {
-        ...
+Entity a = ...;
+Entity b = ...;
+dispatchEvent(new CollisionEvent(a, b));
+```
+
+The most powerful feature of events is filtering them based on entities. The `@WithEntity` annotation can be used for this. It takes the name of the property holding the entity and the with/exclude filters of families.
+```java
+public final class DamageEvent implements Event {
+    private Entity entity;
+    private int damage;
+
+    public DamageEvent(Entity entity, int damage) {
+        this.entity = entity;
+        this.damage = damage;
+    }
+
+    public Entity getEntity() {
+        return entity;
+    }
+
+    public int getDamage() {
+        return damage;
     }
 }
-
-engine.addEventListener(FooEvent.class, Family.with(FooComponent.class), 0, new FooListener());
 ```
+```java
+public final class PlayerSystem extends EntitySystem {
+    // ...
+
+    @EventHandler({
+        @WithEntity(name = "entity", with = {
+            PlayerComponent.class
+        }, exclude = DeadComponent.class /* exclude dead players :P */)
+    })
+    private void handlePlayerDamage(DamageEvent event) {
+        // The event will only be received if the associated entity
+        // has a PlayerComponent and not a DeadComponent.
+        // ...
+    }
+}
+```
+
 
 #### Families
 Families are used for grouping entities based on their components. Some systems only care about the entities that have a position and image, others want entities that have a position but not a thruster. A family is created in a manner similar to the creation of an engine.
