@@ -66,7 +66,7 @@ public final class ExampleSystem extends EntitySystem {
 #### EntitySet and EntityProcessor
 An EntitySet provides access to entities with a specific set of components; see the Family class. EntityProcessor is an interface that offers a single method called `process(Entity)`. To process all entities in a set, the method `process(EntityProcessor)` of EntitySet can be used.
 
-Engine offers two methods for retrieving an EntitySet; `getEntities()`, which returns all currently active entities, and `getEntitiesFor(Family)`, which returns all entities that match a specific family.
+Engine offers two methods for retrieving an EntitySet; `getEntities()`, which returns all currently active entities, and `getEntitiesFor(FamilyConfig)`, which returns all entities that match a specific family.
 
 #### EntityProcessorSystem
 EntityProcessorSystem can be used for processing entities of a specific Family without boilerplate.
