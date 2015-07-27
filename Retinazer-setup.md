@@ -5,7 +5,7 @@ No release is available yet.
 ## Maven
 
 ##### Repository
-```maven
+```xml
 <repositories>
     <repository>
         <id>jitpack</id>
@@ -15,7 +15,7 @@ No release is available yet.
 ```
 
 ##### Dependency
-```maven
+```xml
 <dependencies>
     <dependency>
         <groupId>com.github.antag99.retinazer</groupId>
