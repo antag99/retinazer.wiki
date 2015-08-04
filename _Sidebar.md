@@ -2,3 +2,4 @@
 - **Entity systems**
   - [[EntitySystem]]
   - [[EntityProcessorSystem]]
+  - [[Wire]]
