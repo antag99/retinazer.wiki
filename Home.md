@@ -1,3 +1,3 @@
 Welcome to the retinazer wiki!
 
-Check out the [[retinazer setup]] guide and the [[retinazer manual]].
+The documentation is pretty stale right now; will be improved later. The javadoc is up to date, however.
