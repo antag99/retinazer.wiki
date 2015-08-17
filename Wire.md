@@ -1,10 +1,12 @@
-Wire is used to mark individual fields or whole classes for wiring. Wiring is performed on each system during initialization. In addition to this, arbitrary objects can be wired using the `wire(Object` and `unwire(Object)` methods of engine. WireResolver implementations are used to perform wiring; what this means depends on the implementation, but it's typically used for injecting dependencies, registering listeners or loading assets, automatically. By default, retinazer injects Engine and EntitySystem instances, along with any dependencies registered to EngineConfig. Custom WireResolvers can be registered to an EngineConfig.
+Wire is used to mark individual fields or whole classes for wiring. Wiring is performed on each system during initialization. In addition to this, arbitrary objects can be wired using the `wire(Object` and `unwire(Object)` methods of engine. WireResolver implementations are used to perform wiring; what this means depends on the implementation, but it's typically used for injecting dependencies, registering listeners or loading assets, automatically. By default, retinazer injects Engine, EntitySystem and Mapper instances, along with any dependencies registered to EngineConfig. Custom WireResolvers can be registered to an EngineConfig.
 
 Usually, it's possible to simply mark a whole class for wiring.
 ```java
-public final @Wire class WiredSystem extends EntitySystem {
+@Wire
+public final class WiredSystem extends EntitySystem {
     private Engine engine;
     private ExampleSystem exampleSystem;
+    private Mapper<Foo> mFoo;
     // ...
 }
 ```
@@ -21,7 +23,7 @@ public final class ListenerWireResolver implements WireResolver {
 
     @Override
     public boolean wire(Engine engine, Object object, Field field) throws Throwable {
-        if (Listener.class.isAssignableFrom(field.getType()) {
+        if (ClassReflection.isAssignableFrom(Listener.class, field.getType()) {
             connection.addListener((Listener) field.get(object));
             return true; // Wiring was performed
         }
@@ -30,7 +32,7 @@ public final class ListenerWireResolver implements WireResolver {
 
     @Override
     public boolean unwire(Engine engine, Object object, Field field) throws Throwable {
-        if (Listener.class.isAssignableFrom(field.getType()) {
+        if (ClassReflection.isAssignableFrom(Listener.class, field.getType()) {
             connection.removeListener((Listener) field.get(object));
             return true;
         }
